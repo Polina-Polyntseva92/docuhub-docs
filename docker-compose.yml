@@ -1,0 +1,7 @@
+services:
+  docuhub:
+    build: .
+    container_name: docuhub-docs
+    ports:
+      - "8080:80"
+    restart: unless-stopped
