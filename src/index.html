@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuHub - База знаний по тренировкам</title>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Перейти к содержанию</a>
+
+    <header class="header">
+      <div class="header__container">
+        <div class="header__left">
+          <button
+            type="button"
+            class="header__burger"
+            aria-label="Открыть меню разделов"
+            aria-expanded="false"
+            aria-controls="sidebar-nav"
+          >
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+          </button>
+          <a href="#training-basics" class="header__logo">
+            <span class="header__logo-badge">DH</span>
+            <span class="header__logo-text">DocuHub</span>
+          </a>
+        </div>
+
+        <div class="search" role="search">
+          <label for="doc-search" class="sr-only">Поиск по статьям и терминам</label>
+          <input
+            id="doc-search"
+            type="search"
+            class="search__input"
+            placeholder="Поиск по статьям и терминам"
+            autocomplete="off"
+            aria-expanded="false"
+            aria-controls="search-results"
+            hidden
+          >
+          <div
+            class="search__results"
+            id="search-results"
+            role="listbox"
+            aria-label="Результаты поиска"
+            hidden
+          ></div>
+        </div>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          aria-label="Переключить цветовую тему"
+        >
+          <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="sidebar-backdrop" hidden></div>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar-nav" aria-label="Навигация по разделам">
+        <nav class="sidebar__nav"></nav>
+      </aside>
+
+      <main class="main" id="main-content" tabindex="-1">
+        <article class="article"></article>
+      </main>
+
+      <aside class="toc" aria-label="Оглавление статьи">
+        <div class="toc__sticky">
+          <h2 class="toc__title">Содержание</h2>
+          <nav class="toc__nav">
+            <ul class="toc__list"></ul>
+          </nav>
+        </div>
+      </aside>
+    </div>
+
+    <div
+      class="tooltip"
+      id="tooltip"
+      role="tooltip"
+      hidden
+    ></div>
+
+    <div
+      class="zoom-modal"
+      role="dialog"
+      aria-label="Увеличенное изображение"
+      aria-modal="true"
+      hidden
+    >
+    <button
+      type="button"
+      class="zoom-modal__close"
+      aria-label="Закрыть"
+    >✕</button>
+    <figure class="zoom-modal__figure">
+      <img class="zoom-modal__img" src="" alt="">
+      <figcaption class="zoom-modal__caption"></figcaption>
+    </figure>
+    </div>
+  </body>
+</html>
