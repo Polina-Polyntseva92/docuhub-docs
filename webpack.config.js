@@ -22,6 +22,11 @@ module.exports = (env, argv) => {
     module: {
       rules: [
         {
+          test: /\.js$/,
+          exclude: /node_modules/,
+          type: 'javascript/auto',
+        },
+        {
           test: /\.s?css$/i,
           use: [
             isProd ? MiniCssExtractPlugin.loader : 'style-loader',

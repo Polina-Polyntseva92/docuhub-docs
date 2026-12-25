@@ -42,7 +42,7 @@ export const createElement = (tag, options = {}, children = []) => {
   if (options.attrs) {
     Object.entries(options.attrs).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
-        el.serAttribute(key, String(value));
+        el.setAttribute(key, String(value));
       }
     });
   }
