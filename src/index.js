@@ -4,6 +4,8 @@ import { renderArticle } from './modules/articleRenderer';
 import { initMobileMenu, renderSidebar } from './modules/sidebar';
 import { renderToc } from './modules/toc';
 import { storage } from './utils/helpers';
+import { initTheme } from './modules/theme';
+import { initSearch } from './modules/search';
 
 const RATINGS_STORAGE_KEY = 'docuhub_ratings_v1';
 
@@ -27,6 +29,9 @@ const renderApp = () => {
   window.scrollTo({ topp: 0, behavior: 'smooth' });
 };
 
+initTheme();
 initMobileMenu();
+initSearch();
+
 window.addEventListener('hashchange', renderApp);
 renderApp();

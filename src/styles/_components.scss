@@ -6,10 +6,12 @@
   max-width: 460px;
 
   &__input {
+    display: block;
     width: 100%;
     padding: 8px 14px;
     color: var(--text-primary);
     font-size: 14px;
+    text-decoration: none;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
@@ -18,8 +20,8 @@
     @include focus-ring;
 
     &:focus {
-      background-color: var(--accent-primary);
-      border-color: var(--bg-surface);
+      background-color: var(--bg-surface);
+      border-color: var(--accent-primary);
     }
   }
 
