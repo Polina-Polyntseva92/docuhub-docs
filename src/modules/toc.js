@@ -1,6 +1,7 @@
 import { createElement } from '../utils/helpers';
 
 let activeObserver = null;
+let isTocClickBound = false;
 
 export const renderToc = (tocList, articleContainer) => {
   if (!tocList || !articleContainer) return;
@@ -26,19 +27,37 @@ export const renderToc = (tocList, articleContainer) => {
       createElement('a', {
         className: 'toc__link',
         textContent: heading.textContent,
-        attrs: { href: `${heading.id}` },
+        attrs: { href: `#${heading.id}` },
+        dataset: { tocId: heading.id },
       }),
     ]);
   });
 
   tocList.replaceChildren(...items);
 
-  const links = Array.from(tocList.querySelectorAll('.toc__link'));
   const setActiveLink = (id) => {
+    const links = tocList.querySelectorAll('.toc__link');
     links.forEach((link) => {
       link.classList.toggle('toc__link--active');
     });
   };
+
+  if (!isTocClickBound) {
+    tocList.addEventListener('click', (event) => {
+      const link = event.target.closest('.toc__link');
+      if (!link) return;
+
+      event.preventDefault();
+      const targetId = link.dataset.tocId;
+      const targetHeading = document.getElementById(targetId);
+
+      if (targetHeading) {
+        targetHeading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveLink(targetId);
+      }
+    });
+    isTocClickBound = true;
+  }
 
   setActiveLink(headings[0].id);
 
@@ -50,10 +69,10 @@ export const renderToc = (tocList, articleContainer) => {
       }
     },
     {
-      rootMargin: '-80px 0px -65px 0px',
+      rootMargin: '-80px 0px -65% 0px',
       threshold: 0,
     }
   );
 
   headings.forEach((heading) => activeObserver.observe(heading));
-}
+};
