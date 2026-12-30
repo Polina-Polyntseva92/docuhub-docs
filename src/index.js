@@ -6,6 +6,7 @@ import { renderToc } from './modules/toc';
 import { storage } from './utils/helpers';
 import { initTheme } from './modules/theme';
 import { initSearch } from './modules/search';
+import { initInteractions } from './modules/interactions';
 
 const RATINGS_STORAGE_KEY = 'docuhub_ratings_v1';
 
@@ -28,6 +29,14 @@ const renderApp = () => {
 
   window.scrollTo({ topp: 0, behavior: 'smooth' });
 };
+
+initInteractions((vote) => {
+  const article = getCurrentArticle();
+  const ratings = storage.get(RATINGS_STORAGE_KEY, {});
+  ratings[article.id] = vote;
+  storage.set(RATINGS_STORAGE_KEY, ratings);
+  renderApp();
+});
 
 initTheme();
 initMobileMenu();
